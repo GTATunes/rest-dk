@@ -14,19 +14,19 @@
         },
         "./utils/*": {
             "types": "./dist/utils/*.d.ts",
-            "import": "./dist/utils/*.ts"
+            "import": "./dist/utils/*.js"
         },
         "./modules/*": {
             "types": "./dist/modules/*.d.ts",
-            "import": "./dist/modules/*.ts"
+            "import": "./dist/modules/*.js"
         },
         "./consts/*": {
             "types": "./dist/consts/*.d.ts",
-            "import": "./dist/consts/*.ts"
+            "import": "./dist/consts/*.js"
         },
         "./sdk/*": {
             "types": "./dist/sdk/*.d.ts",
-            "import": "./dist/sdk/*.ts"
+            "import": "./dist/sdk/*.js"
         }
     },
     "files": ["dist"],
