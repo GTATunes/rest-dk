@@ -32,14 +32,15 @@
     "files": ["dist"],
     "scripts": {
         "dev": "vite",
-        "build": "./build.sh",
+        "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit",
         "preview": "vite preview",
         "lint": "eslint . --fix",
         "lint-check": "eslint .",
         "pretty": "prettier --write src/",
         "pretty-check": "prettier --check src/",
-        "csf": "npm run pretty && npm run lint"
+        "csf": "npm run pretty && npm run lint",
+        "prepare": "npm run build"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
