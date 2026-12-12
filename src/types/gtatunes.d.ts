@@ -1,5 +1,33 @@
 export namespace GTATunes {
     type GameKey = 'vc' | 'iii' | 'sa' | 'iv' | 'v' | 'vi';
+    type GameSong = SanAndreas.Stations.Song | III.Stations.Song | ViceCity.Stations.Song | VI.Stations.Song
+
+    namespace Storage {
+        type FileType = 'image' | 'audio' | 'json';
+        type File = {
+            /**
+             * File name (e.g. "full_logo")
+             */
+            name: string;
+            /**
+             * File extension (e.g. "png")
+             */
+            extension: string;
+            /**
+             * Name with extension (e.g. "full_logo.png")
+             */
+            full_name: string;
+            type: FileType;
+            path: string;
+        };
+
+        type Directory = {
+            name: string;
+            path: string;
+            files: File[];
+            directories: Directory[];
+        };
+    }
 
     namespace Image {
         type Size = 'mini' | 'small' | 'medium' | 'large' | 'big' | number;
@@ -140,32 +168,5 @@ export namespace GTATunes {
                 duration: number;
             };
         }
-    }
-
-    namespace Storage {
-        type FileType = 'image' | 'audio' | 'json';
-        type File = {
-            /**
-             * File name (e.g. "full_logo")
-             */
-            name: string;
-            /**
-             * File extension (e.g. "png")
-             */
-            extension: string;
-            /**
-             * Name with extension (e.g. "full_logo.png")
-             */
-            full_name: string;
-            type: FileType;
-            path: string;
-        };
-
-        type Directory = {
-            name: string;
-            path: string;
-            files: File[];
-            directories: Directory[];
-        };
     }
 }
