@@ -1,9 +1,11 @@
 export namespace GTATunes {
     type GameKey = 'vc' | 'iii' | 'sa' | 'iv' | 'v' | 'vi';
-    type GameSong = SanAndreas.Stations.Song | III.Stations.Song | ViceCity.Stations.Song | VI.Stations.Song
+    type GameSong = SanAndreas.Stations.Song | III.Stations.Song | ViceCity.Stations.Song | VI.Stations.Song;
+    type GameStation = SanAndreas.Stations.Station | III.Stations.Station | ViceCity.Stations.Station | VI.Stations.Station;
 
     namespace Storage {
         type FileType = 'image' | 'audio' | 'json';
+
         type File = {
             /**
              * File name (e.g. "full_logo")
@@ -63,7 +65,6 @@ export namespace GTATunes {
 
         namespace Stations {
             type WeatherType = 'evening' | 'fog' | 'morning' | 'night' | 'rain' | 'smog' | 'sunny' | 'storm';
-
             type SegmentType = 'weather' | 'bridge_announcement' | 'caller' | 'dj_talk' | 'station_jingle' | 'story';
 
             type Station = {
@@ -77,7 +78,6 @@ export namespace GTATunes {
 
             type Song = {
                 $type: 'gtatunes.sa.song';
-                // id: string;
                 key: string;
                 name: string;
                 artists: string[];
@@ -89,7 +89,6 @@ export namespace GTATunes {
 
             type Segment<Type extends SegmentType = SegmentType> = {
                 $type: 'gtatunes.sa.station.segment';
-                // id: string;
                 key: string;
                 name: string;
                 type: Type;
@@ -106,7 +105,6 @@ export namespace GTATunes {
                 key: string;
                 name: string;
                 songs: Song[];
-                segments: Segment[];
                 icon: Image.Map;
             };
 
@@ -129,7 +127,6 @@ export namespace GTATunes {
                 key: string;
                 name: string;
                 songs: Song[];
-                segments: Segment[];
                 icon: Image.Map;
             };
 
