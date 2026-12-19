@@ -2,45 +2,57 @@ import GTATUNES_URIS from '../consts/uris';
 import type GTATunesRestSDK from './GTATunesRestSDK';
 import type { GTATunesURIParams } from '../utils/createGTATunesURL';
 import createGTATunesURL from '../utils/createGTATunesURL';
+import type { GTATunesURIName } from '../types/gtatunes-rest-sdk';
 
-type URLOptions<P extends GTATunesURIParams = GTATunesURIParams> = {
-    uriParams: P;
+type URLBuilderOptions<P extends GTATunesURIParams = GTATunesURIParams> = {
+    uriParams?: P;
     query?: any;
 };
 
 export default class GTATunesURLs {
+    /** @deprecated */
     private readonly $: Readonly<ReturnType<typeof this.createURLs>>;
 
     constructor(protected readonly sdk: GTATunesRestSDK) {
         this.$ = this.createURLs();
     }
 
+    /** @deprecated */
     public get games(): Readonly<(typeof this.$)['games']> {
         return this.$.games;
     }
 
+    /** @deprecated */
     public supportedGames(query?: any): string {
         return this.$.supportedGames(undefined, query);
     }
 
-    public create(uri: string, options?: URLOptions) {
+    public build(
+        name: GTATunesURIName,
+        options?: URLBuilderOptions
+    ): string {
+        return this.rawBuild(GTATUNES_URIS[name], options);
+    }
+
+    public rawBuild(uri: string, options?: URLBuilderOptions): string {
         return createGTATunesURL({
             uri,
             query: options?.query,
             uriParams: options?.uriParams,
             host: this.sdk.options.host,
-            api: uri.startsWith('/api/v') ? undefined : this.sdk.options.version
+            api: this.sdk.options.version
         });
     }
 
     protected urlFunc<P extends GTATunesURIParams | undefined = GTATunesURIParams | undefined>(uri: string) {
         return (uriParams: P, query?: any) =>
-            this.create(uri, {
+            this.rawBuild(uri, {
                 query: query,
                 uriParams: uriParams ?? []
             });
     }
 
+    /** @deprecated */
     protected createURLs() {
         const $ = this.urlFunc.bind(this);
 

@@ -68,7 +68,9 @@ export type CreateGTATunesURLOptions = {
 export default function (options: CreateGTATunesURLOptions): string {
     let prefix = options.host;
 
-    if (options.api) {
+    const API_PREFIX = `/api/v${options.api}`;
+
+    if (options.api && !options.uri.startsWith(API_PREFIX)) {
         prefix += `/api/v${options.api}`;
     }
 
