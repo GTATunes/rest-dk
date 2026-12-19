@@ -46,7 +46,9 @@ function createUrl<P extends GTATunesURIParams>(uri: string, parameters: P, quer
         }
 
         if (queryGroups.length) {
-            uri += `?${queryGroups.join('&')}`;
+            const JOIN_CHAR = uri.includes('?') ? '&' : '?'
+
+            uri += `${JOIN_CHAR}${queryGroups.join('&')}`;
         }
     }
 
