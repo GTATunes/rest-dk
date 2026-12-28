@@ -54,21 +54,48 @@ export namespace GTATunes {
         available: boolean;
     };
 
+    /** @experimental */
+    type PlayableObject = {
+        id: string;
+        audio_path: string;
+        duration_ms: number;
+    }
+
     namespace SanAndreas {
         type Segment = {
             $type: 'gtatunes.sa.segment';
+            id: string;
+            /** @deprecated Use id instead */
             key: string;
             name: string;
             type: 'advert';
             audio_path: string;
+            duration_ms: number;
         };
 
         namespace Stations {
-            type WeatherType = 'evening' | 'fog' | 'morning' | 'night' | 'rain' | 'smog' | 'sunny' | 'storm';
-            type SegmentType = 'weather' | 'bridge_announcement' | 'caller' | 'dj_talk' | 'station_jingle' | 'story';
+            type WeatherType =
+                | 'evening'
+                | 'fog'
+                | 'morning'
+                | 'night'
+                | 'rain'
+                | 'smog'
+                | 'sunny'
+                | 'storm';
+
+            type SegmentType =
+                | 'weather'
+                | 'bridge_announcement'
+                | 'caller'
+                | 'dj_talk'
+                | 'station_jingle'
+                | 'story';
 
             type Station = {
                 $type: 'gtatunes.sa.station';
+                id: string;
+                /** @deprecated Use id instead */
                 key: string;
                 name: string;
                 songs: Song[];
@@ -78,6 +105,8 @@ export namespace GTATunes {
 
             type Song = {
                 $type: 'gtatunes.sa.song';
+                id: string;
+                /** @deprecated Use id instead */
                 key: string;
                 name: string;
                 artists: string[];
@@ -85,15 +114,24 @@ export namespace GTATunes {
                 intro_count: number;
                 outro_count: number;
                 audio_path: string;
+                /**
+                 * @internal
+                 * @deprecated Use duration_ms
+                 **/
+                duration: number;
+                duration_ms: number;
             };
 
             type Segment<Type extends SegmentType = SegmentType> = {
                 $type: 'gtatunes.sa.station.segment';
+                id: string;
+                /** @deprecated Use id instead */
                 key: string;
                 name: string;
                 type: Type;
                 weather_type: Type extends 'weather' ? WeatherType : undefined;
                 audio_path: string;
+                duration_ms: number;
             };
         }
     }
@@ -102,9 +140,12 @@ export namespace GTATunes {
         namespace Stations {
             type Station = {
                 $type: 'gtatunes.iii.station';
+                id: string;
+                /** @deprecated Use id instead */
                 key: string;
                 name: string;
                 songs: Song[];
+                segments: Segment[];
                 icon: Image.Map;
             };
 
@@ -115,7 +156,9 @@ export namespace GTATunes {
                 artists: string[];
                 year: number;
                 audio_path: string;
+                /** @deprecated Use duration_ms instead */
                 duration: number;
+                duration_ms: number;
             };
         }
     }
@@ -124,9 +167,12 @@ export namespace GTATunes {
         namespace Stations {
             type Station = {
                 $type: 'gtatunes.vc.station';
+                id: string;
+                /** @deprecated Use id instead */
                 key: string;
                 name: string;
                 songs: Song[];
+                segments: Segment[];
                 icon: Image.Map;
             };
 
@@ -137,7 +183,9 @@ export namespace GTATunes {
                 artists: string[];
                 year: number;
                 audio_path: string;
+                /** @deprecated Use duration_ms instead */
                 duration: number;
+                duration_ms: number;
             };
         }
     }
@@ -146,6 +194,8 @@ export namespace GTATunes {
         namespace Stations {
             type Station = {
                 $type: 'gtatunes.vi.station';
+                id: string;
+                /** @deprecated Use id instead */
                 key: string;
                 name: string;
                 songs: Song[];
@@ -162,7 +212,9 @@ export namespace GTATunes {
                 spotify_id: string | null;
                 year?: number;
                 audio_path: string;
+                /** @deprecated Use duration_ms instead */
                 duration: number;
+                duration_ms: number;
             };
         }
     }
