@@ -145,7 +145,6 @@ export namespace GTATunes {
                 key: string;
                 name: string;
                 songs: Song[];
-                segments: Segment[];
                 icon: Image.Map;
             };
 
@@ -172,7 +171,6 @@ export namespace GTATunes {
                 key: string;
                 name: string;
                 songs: Song[];
-                segments: Segment[];
                 icon: Image.Map;
             };
 
